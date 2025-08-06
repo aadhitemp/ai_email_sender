@@ -5,9 +5,21 @@ const OpenAI = require('openai');
 require('dotenv').config();
 
 const app = express();
+const allowedOrigins = [
+    'https://ai-email-sender-xi.vercel.app',
+    'http://localhost:3000' // Optional: for local testing
+];
+
 app.use(cors({
-    origin: 'https://ai-email-sender-c9hmzrruz-aadhitemps-projects.vercel.app/', // frontend URL
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    }
 }));
+
 app.use(bodyParser.json());
 
 // OpenAI setup
